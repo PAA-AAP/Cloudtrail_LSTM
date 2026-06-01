@@ -1,0 +1,79 @@
+{
+  "vocabs": {
+    "eventName": {
+      "<PAD>": 0,
+      "<UNK>": 1,
+      "ConsoleLogin": 2,
+      "AuthorizeSecurityGroupIngress": 3,
+      "ModifyPaymentMethods": 4,
+      "DescribeInstances": 5,
+      "PutObject": 6,
+      "GetObject": 7,
+      "DeleteBucket": 8,
+      "CreateKeyPair": 9,
+      "CreateBucket": 10,
+      "TerminateInstances": 11,
+      "RunInstances": 12,
+      "ViewBilling": 13,
+      "Invoke": 14,
+      "CreateDBSnapshot": 15,
+      "DeleteDBSnapshot": 16,
+      "CreateFunction": 17,
+      "ListUsers": 18,
+      "GetBucketPolicy": 19,
+      "ModifyDBSnapshotAttribute": 20,
+      "UpdateFunctionCode": 21,
+      "CreateUser": 22
+    },
+    "eventSource": {
+      "<PAD>": 0,
+      "<UNK>": 1,
+      "iam.amazonaws.com": 2,
+      "ec2.amazonaws.com": 3,
+      "billing.amazonaws.com": 4,
+      "s3.amazonaws.com": 5,
+      "lambda.amazonaws.com": 6,
+      "rds.amazonaws.com": 7
+    },
+    "awsRegion": {
+      "<PAD>": 0,
+      "<UNK>": 1,
+      "us-west-2": 2,
+      "us-east-1": 3,
+      "eu-west-1": 4
+    },
+    "role": {
+      "<PAD>": 0,
+      "<UNK>": 1,
+      "DevOpsEngineer": 2,
+      "BillingManager": 3,
+      "Developer": 4,
+      "DatabaseAdmin": 5,
+      "SecurityAuditor": 6
+    },
+    "IP_Category": {
+      "<PAD>": 0,
+      "home": 1,
+      "other": 2,
+      "malicious": 3
+    }
+  },
+  "max_time_diff": 11.97422255203687,
+  "threshold": 2.230191230773926,
+  "seq_len": 15,
+  "hidden_dim": 64,
+  "vocab_sizes": {
+    "eventName": 23,
+    "eventSource": 8,
+    "awsRegion": 5,
+    "role": 7,
+    "IP_Category": 4
+  },
+  "embed_dims": {
+    "eventName": 16,
+    "eventSource": 8,
+    "awsRegion": 8,
+    "role": 8,
+    "IP_Category": 4
+  }
+}

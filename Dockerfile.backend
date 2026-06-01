@@ -1,0 +1,33 @@
+# Использование легковесного базового образа Python
+FROM python:3.11-slim
+
+# Установка системных утилит
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Создание рабочей директории
+WORKDIR /app
+
+# Установка PyTorch (CPU-версия для легковесности образа)
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+
+# Копирование и установка остальных зависимостей
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Копирование исходного кода и обученных файлов моделей
+COPY main.py .
+COPY train.py .
+COPY email_notifier.py .
+COPY log_generator.py .
+COPY model_config.json .
+COPY best_model.pth .
+COPY train_logs.json .
+COPY test_logs.json .
+
+# Экспонируем порт 8000
+EXPOSE 8000
+
+# Запуск приложения
+CMD ["python", "main.py"]

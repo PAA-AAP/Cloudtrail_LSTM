@@ -1,0 +1,30 @@
+=== EMAIL SENT TO ADMIN ===
+Subject: [CRITICAL SECURITY ALERT] Anomaly Detected for User dev-ivan (Developer)
+
+### Security Incident Report
+**User Identity:** dev-ivan (Role: Developer)
+**Source IP:** 45.89.230.12
+**Timestamp:** 2026-06-01T10:28:32Z
+**Trigger Event:** `lambda.amazonaws.com` : `Invoke`
+
+#### Anomaly Scoring (XAI Analysis)
+*   **Total Sequence Anomaly Score:** 10.8052 (Threshold: 2.2302)
+*   **Trigger Event Anomaly breakdown:**
+    *   *Sequence Transition Error (eventName):* 0.0325
+    *   *Service source mismatch (eventSource):* 0.0032
+    *   *AWS Region mismatch:* 0.0053
+    *   *Network IP Context anomaly:* 11.3950
+    *   *Working hours & temporal mismatch:* 0.0001
+    *   *Access Denial / Privilege probing:* 0.0041
+
+#### Last 5 user actions:
+- `2026-06-01T10:28:27Z` | `GetObject` | Source: `s3.amazonaws.com` | Status: `Success`
+- `2026-06-01T10:28:27Z` | `GetObject` | Source: `s3.amazonaws.com` | Status: `Success`
+- `2026-06-01T10:28:27Z` | `GetObject` | Source: `s3.amazonaws.com` | Status: `Success`
+- `2026-06-01T10:28:28Z` | `UpdateFunctionCode` | Source: `lambda.amazonaws.com` | Status: `Success`
+- `2026-06-01T10:28:32Z` | `Invoke` | Source: `lambda.amazonaws.com` | Status: `Success`
+
+#### Recommended Remediation Steps:
+1. Temporarily disable IAM Access Keys and rotate credentials for user.
+2. Terminate any active AWS console sessions for this user.
+3. Check and audit S3 policy changes or EC2 instances launched during the anomaly time.

@@ -1,0 +1,30 @@
+=== EMAIL SENT TO ADMIN ===
+Subject: [CRITICAL SECURITY ALERT] Anomaly Detected for User dba-marina (DatabaseAdmin)
+
+### Security Incident Report
+**User Identity:** dba-marina (Role: DatabaseAdmin)
+**Source IP:** 192.0.2.55
+**Timestamp:** 2026-06-01T10:54:16Z
+**Trigger Event:** `billing.amazonaws.com` : `ViewBilling`
+
+#### Anomaly Scoring (XAI Analysis)
+*   **Total Sequence Anomaly Score:** 3.5023 (Threshold: 2.2302)
+*   **Trigger Event Anomaly breakdown:**
+    *   *Sequence Transition Error (eventName):* 0.0262
+    *   *Service source mismatch (eventSource):* 0.9811
+    *   *AWS Region mismatch:* 0.0026
+    *   *Network IP Context anomaly:* 0.0000
+    *   *Working hours & temporal mismatch:* 0.0037
+    *   *Access Denial / Privilege probing:* 0.9337
+
+#### Last 5 user actions:
+- `2026-06-01T10:54:14Z` | `DescribeInstances` | Source: `ec2.amazonaws.com` | Status: `Success`
+- `2026-06-01T10:54:15Z` | `DescribeInstances` | Source: `ec2.amazonaws.com` | Status: `Success`
+- `2026-06-01T10:54:15Z` | `DescribeInstances` | Source: `ec2.amazonaws.com` | Status: `Success`
+- `2026-06-01T10:54:16Z` | `DescribeInstances` | Source: `ec2.amazonaws.com` | Status: `Success`
+- `2026-06-01T10:54:16Z` | `ViewBilling` | Source: `billing.amazonaws.com` | Status: `AccessDenied`
+
+#### Recommended Remediation Steps:
+1. Temporarily disable IAM Access Keys and rotate credentials for user.
+2. Terminate any active AWS console sessions for this user.
+3. Check and audit S3 policy changes or EC2 instances launched during the anomaly time.
